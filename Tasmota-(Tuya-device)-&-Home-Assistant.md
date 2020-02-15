@@ -14,7 +14,9 @@ I'm using Home Assistant as a Home Automation Server
 ## Mosquitto
 
 We need an MQTT Broker to communicate TASMOTA devices with Home Assistant.
-I'm using a Raspberry Pi 4 (with Raspian Buster) as a server for Home Assistant and Mosquitto.
+I'm using a Raspberry Pi 4 (with Raspian Buster) as a server for Home Assistant and [Mosquitto](https://mosquitto.org/).
+
+[More info](https://github.com/eclipse/mosquitto)
 
 Installation
 
@@ -92,22 +94,38 @@ Access with a web browser to IP device (check on your wifi router)
 #### Set Wifi configuration
 
 Information to access your wifi.
-  
-#### Set Template
 
-Template was submitted to tasmota as [ZEOOTA-ZLD-44E](https://templates.blakadder.com/zeeota_ZLD-33EU-W.html).
-If it's not present in tuya-convert, use these values
+ 
+#### Set Moudule/Template
+
+from Configuration > Configure Module
+
+Select "ZEOOTA-ZLD-44E" Module Type.
+Template was submitted to tasmota as [ZEOOTA-ZLD-44E](https://templates.blakadder.com/zeeota_ZLD-33EU-W.html) (14/Feb/2020).
+
+If it's not present, go to Configuration > Configure Template and use these values:
 
 ![Zeoota Power Strip ZLD-44EU-W Template](https://github.com/xavipolo/homeassistant/blob/master/mqtt-integration/zeoota-template.png)
 
-After set template, check device control (and leds):
+After set template, go to from Configuration > Configure Module, select template and save.
+
+Now check device control (and leds):
 - 1 to 4 control switches
 - 5 control usb ports.
 
 ![Zeoota Web Control](https://github.com/xavipolo/homeassistant/blob/master/mqtt-integration/zeoota.web-control.png)
 
+#### Enable MQTT & Web Admin Password
+
+from Configuration > Configure Other
+
+Set Web Admin Password
+Check MQTT Enable
+Give Friedly names: Zeoota1 to Zeoota5
 
 #### Set MQTT configuration
+
+from Configuration > Configure MQTT
 
 Connect device with MQTT Broker
 
@@ -120,9 +138,30 @@ Use user/pass created in MQTT configuration
 - Topic: zeoota
 - Full Topic: homeassistant/switch/%topic%/%prefix%
 
+Check logs in Mosquitto or use a MQTT client:
+- In web admin go to Console
+- Mosquitto MQTT Client
+- [MQTT Explorer](http://mqtt-explorer.com/) (for windows)
+
+You must see MQTT Messages:
+- homeassistant/switch/zeoota/tele
+- homeassistant/switch/zeoota/stat
+
+![Zeoota MQTT Messages](https://github.com/xavipolo/homeassistant/blob/master/mqtt-integration/zeoota.MQTT-Messages.png)
+
+note: homeassistant/switch/zeoota/cmnd are created by interactions from Home Assistant (check them after HA configuration)
+
+If device control is ok, and MQTT messages are ok, we can configure MQTT in Home Assistant.
+But if we want that HA discovers MQTT devices we need an extra step:
+
+In Tasmota device web admin go to Console and execute
+`SetOption19 1`
+
+[Tasmota SetOption19](https://tasmota.github.io/docs/#/Commands?id=setoption19)
+There are more options to confifure
 
 ## Home Assistant Configuration
 
-configuration.yaml
+[Integrating Tasmota in Home Assistant](https://tasmota.github.io/docs/#/integrations/Home-Assistant)
 
 TODO: working
