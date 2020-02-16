@@ -25,16 +25,16 @@ Installation
 
 Config users/passwords
 
-    pico users.passwd
+    pico /etc/mosquitto/users.passwd
 
 Enter one row for each user:password
 
     zeoota_user:ffYf5hOv
-    user2:kjG3a123
+    hass_user:kjG3a123
 
 Encrypt file
 
-    mosquitto_passwd -U users.passwd
+    mosquitto_passwd -U /etc/mosquitto/users.passwd
 
 Modify configuration to use users and passwords
 
@@ -139,6 +139,10 @@ Use user/pass created in MQTT configuration
 - Topic: zeoota
 - Full Topic: homeassistant/switch/%topic%/%prefix%
 
+We modify full topic to allow Home Assistant to discover devices in MQTT. Home Assistant needs an specific order into topics like HA_PREFIX/DOMAIN/ENTITY/%prefix%. 
+Topic will be the name of device in Home Assistant, but as this device is a power strip and allow individual control of each switch (+usb) you will find 5 elements to control in Home Assistant.
+If HA_PREFIX is different from 'homeassistant' you must specify it in discovery_prefix parameter in configuration.yaml
+
 Check logs in Mosquitto or use a MQTT client:
 - In web admin go to Console
 - Mosquitto MQTT Client
@@ -165,4 +169,84 @@ There are more options to control Tasmota.
 
 [Integrating Tasmota in Home Assistant](https://tasmota.github.io/docs/#/integrations/Home-Assistant)
 
-TODO: working
+Add MQTT to HA in configuration.yaml
+
+    mqtt:
+      discovery: true
+      discovery_prefix: homeassistant
+      broker: IP_OF_YOUR_BROKER
+      port: 1883
+      client_id: hass
+      keepalive: 60
+      username: hass_user
+      password: kjG3a123
+
+discovery_prefix must be the same as defined in Full Topic (MQTT configuration in Tasmota) 
+
+You can add devices manually or allow HA to discover them
+
+### Manually
+
+In configuration.yaml:
+
+Modify `discovery: false`
+
+add devices:
+
+	switch:
+	  - platform: mqtt
+	    name: "Zeoota 1"
+	    state_topic: "homeassistant/switch/zeoota/stat/POWER1"
+	    command_topic: "homeassistant/switch/zeoota/cmnd/POWER1"
+	    availability_topic: "homeassistant/switch/zeoota/tele/LWT"
+	    qos: 1
+	    payload_on: "ON"
+	    payload_off: "OFF"
+	    payload_available: "Online"
+	    payload_not_available: "Offline"
+	
+	  - platform: mqtt
+	    name: "Zeoota 2"
+	    state_topic: "homeassistant/switch/zeoota/stat/POWER2"
+	    command_topic: "homeassistant/switch/zeoota/cmnd/POWER2"
+	    availability_topic: "homeassistant/switch/zeoota/tele/LWT"
+	    qos: 1
+	    payload_on: "ON"
+	    payload_off: "OFF"
+	    payload_available: "Online"
+	    payload_not_available: "Offline"
+
+	  - platform: mqtt
+	    name: "Zeoota 3"
+	    state_topic: "homeassistant/switch/zeoota/stat/POWER3"
+	    command_topic: "homeassistant/switch/zeoota/cmnd/POWER3"
+	    availability_topic: "homeassistant/switch/zeoota/tele/LWT"
+	    qos: 1
+	    payload_on: "ON"
+	    payload_off: "OFF"
+	    payload_available: "Online"
+	    payload_not_available: "Offline"
+
+	  - platform: mqtt
+	    name: "Zeoota 4"
+	    state_topic: "homeassistant/switch/zeoota/stat/POWER4"
+	    command_topic: "homeassistant/switch/zeoota/cmnd/POWER4"
+	    availability_topic: "homeassistant/switch/zeoota/tele/LWT"
+	    qos: 1
+	    payload_on: "ON"
+	    payload_off: "OFF"
+	    payload_available: "Online"
+	    payload_not_available: "Offline"
+
+	  - platform: mqtt
+	    name: "Zeoota USB"
+	    state_topic: "homeassistant/switch/zeoota/stat/POWER5"
+	    command_topic: "homeassistant/switch/zeoota/cmnd/POWER5"
+	    availability_topic: "homeassistant/switch/zeoota/tele/LWT"
+	    qos: 1
+	    payload_on: "ON"
+	    payload_off: "OFF"
+	    payload_available: "Online"
+	    payload_not_available: "Offline"
+
+
