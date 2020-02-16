@@ -56,6 +56,10 @@ Access to logs
     
 TODO:
 - Add TSL Certificates
+- Control logs:
+  * change `log_type all` to `log_type error` and `log_type warning` (mosquitto.conf)
+  * send logs to syslog server (Rsyslog?)
+- Control persistence
 
 
 ## Tasmota
@@ -250,3 +254,5 @@ add devices:
 	    payload_not_available: "Offline"
 
 
+TODO:
+- After Home Assistant reboots, switches are shown "off" even though they are actually "on"
