@@ -1,6 +1,6 @@
 ### Scenario
 
-I want to use "Zeoota Power Strip ZLD-44EU-W" and other Tuya based gadgets without using TUYA Servers
+I want to use "Zeoota Power Strip ZLD-44EU-W" and other Tuya based gadgets without using Tuya Servers
 
 I'm using Home Assistant as a Home Automation Server
 
@@ -64,14 +64,15 @@ To bypass TUYA Servers, we need a custom firmware in our devices. There are diff
 
 I tried to use this process in my Raspberry Pi 4 without success, may be the installed software (DeConz, HA, ...) could interfere with the process.
 
-Using:
+You need:
 - Raspberry Pi 3
 - [Raspian Buster Lite](https://www.raspberrypi.org/downloads/raspbian/)
 - [tuya-convert](https://github.com/ct-Open-Source/tuya-convert)
-- Android Phone to connect to tuya-convert (any other devide must work)
+- Android Phone to connect to tuya-convert (any other device must work)
+- Tuya based device
 
-Connect to Raspberry Pi by LAN, because Wifi will be used to enable a hotspot.
-Use a raspain clear SD image.
+Connect to Raspberry Pi by LAN, because Wifi will be used to enable a hotspot in the process.
+Use a clean raspbian SD image.
 
 ### Install tuya convert
 
@@ -87,9 +88,9 @@ Follow on-screen instructions
 
 The installation process will make a firmware backup
 
-### Tuya cofiguration
+### Tuya configuration
 
-Access with a web browser to IP device (check on your wifi router)
+Access with a web browser to device's IP (check on your wifi router)
 
 #### Set Wifi configuration
 
@@ -158,7 +159,7 @@ In Tasmota device web admin go to Console and execute
 `SetOption19 1`
 
 [Tasmota SetOption19](https://tasmota.github.io/docs/#/Commands?id=setoption19)
-There are more options to confifure
+There are more options to control Tasmota.
 
 ## Home Assistant Configuration
 
