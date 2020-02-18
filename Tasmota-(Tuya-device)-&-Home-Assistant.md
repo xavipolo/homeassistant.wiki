@@ -32,6 +32,9 @@ Enter one row for each user:password
     zeoota_user:ffYf5hOv
     hass_user:kjG3a123
 
+Note: For security reasons, use a different "user:password" for each device in your MQTT network. This way, if a device is compromised, the attacker can only change the MQTT messages of that device.
+
+
 Encrypt file
 
     mosquitto_passwd -U /etc/mosquitto/users.passwd
