@@ -262,3 +262,5 @@ add devices:
 
 TODO:
 - After Home Assistant reboots, switches are shown "off" even though they are actually "on"
+
+[Next steps](https://github.com/xavipolo/homeassistant/wiki/Tasmota-(Tuya-device)-&-Home-Assistant-(part-2))
