@@ -29,10 +29,10 @@ Config users/passwords
 
 Enter one row for each user:password
 
-    zeoota_user:ffYf5hOv
-    hass_user:kjG3a123
+    zeoota:ffYf5hOv
+    hass:kjG3a123
 
-Note: For security reasons, use a different "user:password" for each device in your MQTT network. This way, if a device is compromised, the attacker can only change the MQTT messages of that device.
+Note: For security reasons, use a different "user:password" for each device in your MQTT network. This way, if a device is compromised, the attacker can only change the MQTT messages of that device. I recomemend you use the same username as MQTT topic (see later) to allow easy security setup with ACLs.
 
 
 Encrypt file
@@ -58,6 +58,7 @@ Access to logs
     sudo tail -f /var/log/mosquitto/mosquitto.log
     
 TODO:
+- Add ACLs
 - Add TSL Certificates
 - Control logs:
   * change `log_type all` to `log_type error` and `log_type warning` (mosquitto.conf)
@@ -127,9 +128,9 @@ Now check device control (and leds):
 
 from Configuration > Configure Other
 
-Set Web Admin Password
-Check MQTT Enable
-Give Friedly names: Zeoota1 to Zeoota5
+- Set Web Admin Password
+- Check MQTT Enable
+- Give Friedly names: Zeoota1 to Zeoota5
 
 #### Set MQTT configuration
 
@@ -141,10 +142,12 @@ Use user/pass created in MQTT configuration
 
 - Host: IP or HOSTNAME of your MQTT broker
 - Port: 1883 (by default)
-- User: zeoota_user
+- User: zeoota
 - Password: ffYf5hOv
 - Topic: zeoota
 - Full Topic: homeassistant/switch/%topic%/%prefix%
+
+If user and topic are the same, it's easy to set security with ACL.
 
 We modify full topic to allow Home Assistant to discover devices in MQTT. Home Assistant needs an specific order into topics like HA_PREFIX/DOMAIN/ENTITY/%prefix%. 
 Topic will be the name of device in Home Assistant, but as this device is a power strip and allow individual control of each switch (+usb) you will find 5 elements to control in Home Assistant.
@@ -185,7 +188,7 @@ Add MQTT to HA in configuration.yaml
       port: 1883
       client_id: hass
       keepalive: 60
-      username: hass_user
+      username: hass
       password: kjG3a123
 
 discovery_prefix must be the same as defined in Full Topic (MQTT configuration in Tasmota) 
