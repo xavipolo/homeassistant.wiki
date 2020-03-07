@@ -35,7 +35,7 @@ Encrypt file
 
     mosquitto_passwd -U /etc/mosquitto/users.passwd
 
-Note: If you have previously encripted users.passwd, recreate it with plain text and encript again. Don't encrypt twice because encripted passwords will be encrypted again.
+Note: If you have previously encrypted users.passwd, re-create it with plain text and encrypt it. Do not encrypt it twice!
 
 Modify configuration to use users and passwords
 
