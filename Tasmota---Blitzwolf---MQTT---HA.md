@@ -173,7 +173,7 @@ There are more options to control Tasmota.
 If switch is on and it's shown as off in HA after a restart, try with these changes:
 
 In Tasmota device web admin go to Console and execute
-`SwitchReatain Off` and `PowerReatain On`
+`SwitchRetain Off` and `PowerRetain On`
 
 ## Home Assistant Configuration
 
