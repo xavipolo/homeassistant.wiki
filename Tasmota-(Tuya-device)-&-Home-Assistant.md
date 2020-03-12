@@ -164,7 +164,9 @@ You must see MQTT Messages:
 
 ![Zeoota MQTT Messages](https://github.com/xavipolo/homeassistant/blob/master/mqtt-integration/zeoota.MQTT-Messages.png)
 
-note: homeassistant/switch/zeoota/cmnd are created by interactions from Home Assistant (check them after HA configuration)
+You can test mqtt sending messages ON and OFF to switches.
+
+![Zeoota MQTT Test Sample](https://github.com/xavipolo/homeassistant/blob/master/mqtt-integration/zeoota-mqtt-test.png)
 
 If device control is ok, and MQTT messages are ok, we can configure MQTT in Home Assistant.
 But if we want that HA discovers MQTT devices we need an extra step:
