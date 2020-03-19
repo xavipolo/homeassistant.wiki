@@ -39,6 +39,12 @@ Encrypt file
 
     mosquitto_passwd -U /etc/mosquitto/users.passwd
 
+Note: If you have previously encrypted users.passwd, re-create it with plain text and encrypt it. Do not encrypt it twice!
+
+If you want to add a new user to encrypted file use the commnad
+
+    mosquitto_passwd -b /etc/mosquitto/users.passwd newuser password
+
 Modify configuration to use users and passwords
 
     sudo pico /etc/mosquitto/conf.d/user.conf
